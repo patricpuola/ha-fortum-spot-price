@@ -20,6 +20,7 @@ def build_api_url(date, price_area, resolution):
                 "fromDate": date,
                 "toDate": date,
                 "resolution": resolution,
+                "useCache": True,
             }
         }
     }
@@ -62,8 +63,10 @@ def parse_args():
     )
     parser.add_argument(
         "date",
+        nargs="?",
+        default=datetime.date.today().isoformat(),
         type=datetime.date.fromisoformat,
-        help="Date in YYYY-MM-DD format",
+        help="Date in YYYY-MM-DD format (default: today)",
     )
     parser.add_argument(
         "--price-area",
@@ -73,8 +76,8 @@ def parse_args():
     parser.add_argument(
         "--resolution",
         choices=("PER_15_MIN", "HOUR", "both"),
-        default="both",
-        help="Resolution to fetch (default: both)",
+        default="HOUR",
+        help="Resolution to fetch (default: HOUR)",
     )
     return parser.parse_args()
 

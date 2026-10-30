@@ -53,6 +53,7 @@ class SpotPriceCoordinator(DataUpdateCoordinator):
                     "fromDate": date,
                     "toDate": date,
                     "resolution": resolution,
+                    "useCache": True,
                 }
             }
         }
